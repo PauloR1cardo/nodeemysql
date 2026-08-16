@@ -1,0 +1,37 @@
+<main>
+    <div class="container" >
+        <div class="row">
+            <div class="row-1 offset-3"></div>
+            <form action="/editar" method="POST" enctype="multipart/form-data">
+                <!--Define pra qual url os dados vai ser levado e qual metodo. O enctype pra armazenar os dados recebido dele, acho-->
+
+                <input type="hidden" name="nomeImagem" value="{{produtos.image}}" />
+
+                <img src="../imagens/{{produtos.image}}" alt="" />
+                {{!-- produto do app js pelo {produto:resposta} --}}
+                <input type="number" name="codigo" value="{{produtos.codigo}}" style="display: none" />
+
+                <input
+                    type="text"
+                    name="nome"
+                    class="form-control"
+                    placeholder="Nome Produto"
+                    value="{{produtos.nome}}"
+                />
+
+                <input
+                    type="number"
+                    name="valor"
+                    class="form-control"
+                    placeholder="Valor produto"
+                    value="{{produtos.valor}}"
+                />
+
+                <input type="file" name="imagem" class="form-control" /> {{!--fazer uplod do arquivo --}}
+
+                <input type="submit" value="Alterar" class="btn btn-primary" />
+                <a href="/" class="btn btn-secondary">Cancelar</a>
+            </form>
+        </div>
+    </div>
+</main>

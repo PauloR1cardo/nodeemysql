@@ -1,0 +1,56 @@
+{{!--
+<h1>AQUI SO COLOCA OS COMANDO DO HTML SEM PRECISA DO HTML DOCTYP E ETC, SO COMANDOS</h1>
+--}}
+
+<main>
+    <div class="container" name="dsearch">
+        <div class="row"></div>
+
+        <div class="row-1 offset-3"></div>
+
+        {{!-- mensagem, esse ">" -> indiica que e praa pegar um arquivo detro de partials, da pasta, tem que tar ocm
+        esse nome e dentro de views --}} {{>mensagens}} {{!-- aqui tipo abre pra usar a funcao e chama um alert essa
+        funcao foi a declarada no handlebars essa app.engine('handlebars', engine({ helpers: { // Função auxiliar para
+        verificar igualdade //cria a funcao codicionalIgualdade condicionalIgualdade: function (parametro1, parametro2,
+        options) { return parametro1 === parametro2 ? options.fn(this) : options.inverse(this); }--}}
+        <form action="/vsearch" method="POST" class="input-group d-flex justify-content-end align-items-center">
+            <div class="form-outline" data-mdb-input-init>
+                <input name="pesquisa" type="search" id="form1" class="form-control" placeholder="search" />
+            </div>
+            <button type="submit" class="btn btn-primary" data-mdb-ripple-init>
+                <i class="fas fa-search">lupa</i>   
+            </button>
+        </form>
+        <form action="/cadastrar" method="POST" enctype="multipart/form-data">
+            <!-- Importante pra prr Define pra qual url o dados vao e qual metodo o enctype seria pra armazenar os dados recebido dele, acho-->
+            <input type="text" name="nome" class="form-control" placeholder="Nome Produto" />
+
+            <input type="number" name="valor" class="form-control" placeholder="Valor produto" />
+
+            <input type="file" name="imagem" class="form-control" /> {{!--fazer uplod do arquivo --}}
+
+            <input type="submit" value="Cadastrar" class="btn btn-primary" />
+        </form>
+    </div>
+
+    {{!-- listagem de produtos --}}
+    <div class="container">
+        <div class="row">
+            {{#each produtos}} {{!-- produtos vem la do app.js deres.render('home', {produtos:resposta}) --}}
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="card">
+                    <img src="../imagens/{{image}}" class="img" />{{!-- tem que refernciar no app.js com
+                    app.use('/imagens', express.static('./imagens')) --}}
+                    <div class="textos">
+                        <p>{{nome}}</p>
+                        <p>R$: {{ valor}}</p>
+                    </div>
+
+                    <a href="/formularioAltera/{{codigo}}" class="btn btn-warning">alterar</a>
+                    <a href="/remover/{{codigo}}/{{image}}" class="btn btn-danger">remover</a>
+                </div>
+            </div>
+            {{/each}}
+        </div>
+    </div>
+</main>

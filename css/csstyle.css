@@ -1,0 +1,134 @@
+body{ display: flexbox;
+    margin: 0;
+     text-decoration: none;
+      
+     overflow: auto;
+     text-align: center;
+  
+}
+form{
+    display: inline-block;
+    
+    margin-top: 30px !important;
+   
+}
+
+form input{
+   
+    
+    margin-bottom: 10px;
+}
+form input [type="submit"]{
+    margin-top: 10px;
+}
+form img{
+    width: 250px;
+    height: 200px;
+    margin-bottom: 20px;
+
+}
+.card{
+    margin-top: 40px;
+    padding: 5px;
+}
+.textos{
+    display: flex;
+    justify-content: space-around;
+    margin-top: 30px;
+    font-weight: bold;
+}
+
+.card a{
+    margin-top: 5px;
+}
+
+.img {
+    width: 250px; 
+    height: 250px;  
+   
+    margin: 0 auto;  
+   
+  
+    
+}
+
+.pesquisar{  display: flex;
+   
+   justify-content: end;
+   
+    
+}
+
+.pesquisar input{
+    padding: 5px;
+    margin-left: 10px;
+}
+
+@media screen and (max-width: 600px){
+    .img{
+        width: 180px;
+        height: 180px;
+    }
+}
+
+/* 
+area admin */
+.divuser {
+    display: flex;
+    align-items: center;
+    gap: 15px; 
+    margin-bottom: 10px;
+}
+
+.puser {
+    border: solid rgb(33, 15, 197) 2px;
+    border-radius: 12px;
+    height: 60px;
+    padding: 0 25px; 
+    background-color: rgb(41, 98, 255); 
+    color: rgb(255, 255, 255);
+    font-size: 22px;
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0; 
+}
+/* 
+dashboar login */
+.bg-image-vertical {
+position: relative;
+overflow: hidden;
+background-repeat: no-repeat;
+background-position: right center;
+background-size: auto 100%;
+}
+
+@media (min-width: 1025px) {
+.h-custom-2 {
+height: 100%;
+}
+}
+/* 
+Form registro */
+
+.gradient-custom-3 {
+/* fallback for old browsers */
+background: #fa8484;
+
+/* Chrome 10-25, Safari 5.1-6 */
+background: -webkit-linear-gradient(to right, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5));
+
+/* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+background: linear-gradient(to right, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5))
+}
+.gradient-custom-4 {
+/* fallback for old browsers */
+background: #fa8484;
+
+/* Chrome 10-25, Safari 5.1-6 */
+background: -webkit-linear-gradient(to right, rgb(0, 0, 0), rgb(0, 0, 0));
+
+/* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+background: linear-gradient(to right, rgb(71, 216, 4), rgb(105, 170, 20))
+}

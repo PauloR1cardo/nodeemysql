@@ -1,0 +1,18 @@
+express-fileupload
+
+https://www.npmjs.com/package/express-fileupload
+
+instalar dependenciar fileupload 
+
+npm i express-fileupload
+const app = require('express)
+const fileupload = require('express-fileupload')
+app.use('fileupload')
+
+console.log(req.files.imagem.name) //imagem e do html nome dentro do form
+
+app.get('path', function(req, res){
+res.resend('home') --> home e n=o noe do arquivo handlebars tipo o hatml
+
+req.files.imagem.mv(__dirname+'/imagens/'+req.files.imagem.name) //move a imagem pra pasta literalmente __dirname e nome do diretorio, o /imagens/ e depois do diretorio do bagui, e o req.files.imagem.name e o nome do bagui, 
+seria tipo colocar o diretorio completo tipo /usr/share/sla/slaoque/imagens/nomedoarquivo, literal mover o arquivo tipo em comando normal do linux

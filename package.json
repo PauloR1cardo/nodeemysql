@@ -1,0 +1,26 @@
+{
+  "name": "nodejs_e_mysql",
+  "version": "1.0.0",
+  "description": "Projeto Node.Js com Mysql integrado",
+  "keywords": [
+    "express",
+    "express-handlebars",
+    "bootstrap",
+    "mysql"
+  ],
+  "license": "ISC",
+  "author": "Paulo Ricardo",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "express": "^5.2.1",
+    "express-fileupload": "^1.5.2",
+    "express-handlebars": "^9.0.1",
+    "mysql2": "^3.23.2",
+    "nodemon": "^3.1.14"
+  }
+}

@@ -1,0 +1,112 @@
+
+<main class="container my-5">
+    <div class="row">
+        <div style="display: contents;">
+  
+        <div class="col-md-3 mb-4" style="display: flex;">
+            <div class="border rounded bg-white">
+                <div class="p-3 border-bottom bg-light fw-bold text-secondary text-uppercase small tracking-wider">
+                    Navegação
+                </div>
+                <div class="list-group list-group-flush">
+                    <button type="button" class="list-group-item list-group-item-action py-2.5 text-dark fw-medium" onclick="userlist()" id="usersl">
+                        Usuários
+                    </button>
+                    <button type="button" class="list-group-item list-group-item-action py-2.5 text-secondary" onclick="useradd()">Adicionar Usuário</button>
+                    <button type="button" class="list-group-item list-group-item-action py-2.5 text-secondary">xxxxx</button>
+                    <button type="button" class="list-group-item list-group-item-action py-2.5 text-secondary">xxxxxx</button>
+                    <button type="button" class="list-group-item list-group-item-action py-2.5 text-muted border-top bg-light-subtle">Sair</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9" style="display: none;" id="resuserl">
+            <div class="border rounded bg-white">
+                <div class="p-3 border-bottom bg-light d-flex justify-content-between align-items-center">
+                    <h6 class="m-0 fw-bold text-dark">Cadastro de Usuários</h6>
+                    <span class="badge bg-secondary-subtle text-secondary-emphasis border border-secondary-subtle">Registros</span>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0" style="font-size: 14px;">
+                        <thead class="table-light border-bottom">
+                            <tr>
+                                <th class="text-secondary py-3 ps-4" style="font-weight: 600; width: 50%;">NOME</th>
+                                <th class="text-secondary py-3" style="font-weight: 600; width: 50%;">SENHA</th> 
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{#each users}}
+                            <tr class="border-bottom">
+                                <td class="text-dark py-3 ps-4">{{nome}} </td> 
+                                <td class="text-mono text-muted py-3"><code>{{senha}} </code> <td>ID: {{ id}} </td></td>
+                                   <td class="text-dark py-3 ps-4"> <a href="/delete/user/{{nome}}/{{senha}}/{{id}}" class="btn btn-danger" role="button">Delete </a> </td> 
+                                
+                            </tr>
+                            {{/each}}
+                        </tbody>
+                    </table>
+               
+                </div>
+            </div>
+        </div>
+             <form action="/add/user" method="post" style="display: none; " id="addusers">
+        <div class="col-md-20  "  >
+            <div class="border rounded bg-white" >
+                <div class="p-3 border-bottom bg-light d-flex justify-content-between align-items-center">
+                    <h6 class="m-0 fw-bold text-dark">Cadastro de Usuários</h6>
+                    <span class="badge bg-secondary-subtle text-secondary-emphasis border border-secondary-subtle">Registros</span>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0" style="font-size: 14px;">
+                        <thead class="table-light border-bottom">
+                            <tr>
+                                <th class="text-secondary py-3 ps-4" style="font-weight: 600; width: 50%;">Nome: <input type="text" placeholder=" Nome" name="nome1"></th>
+                                <th class="text-secondary py-3" style="font-weight: 600; width: 50%;" >Senha: <input type="text" placeholder="Senha" name="senha1"></th> 
+                                 <th class="text-secondary py-1" style="font-weight: 600; width: 50%;"><td class="text-dark py-3 ps-4"> <input type="submit" value="Adicionar" class="btn btn-success"> </td> </th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+                
+            </div>
+        </div>
+        </form>
+        </div>
+
+        
+    </div>
+
+    </div>
+</main>
+
+<script>
+    // Elementos principais
+    const resuserl = document.getElementById('resuserl');
+    const addusers = document.getElementById('addusers');
+
+    // Função para mostrar/esconder a lista de usuários
+    function userlist() {
+        // Se a lista estiver escondida, mostra ela e esconde o cadastro
+        if (resuserl.style.display === 'none' || resuserl.style.display === '') {
+            resuserl.style.display = 'block';
+            addusers.style.display = 'none';
+        } else {
+            // Se já estiver aberta, fecha
+            resuserl.style.display = 'none';
+        }
+    }
+
+    // Função para mostrar/esconder o formulário de cadastro
+    function useradd() {
+        // Se o cadastro estiver escondido, mostra ele e esconde a lista
+        if (addusers.style.display === 'none' || addusers.style.display === '') {
+            addusers.style.display = 'block';
+            resuserl.style.display = 'none';
+        } else {
+            // Se já estiver aberto, fecha
+            addusers.style.display = 'none';
+        }
+    }
+</script>   

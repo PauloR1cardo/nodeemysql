@@ -1,0 +1,32 @@
+Se npm nao for, 
+tenta: --> npx
+
+Pra dar informacoes sobre o projeto, ome, versao e etc
+
+npm init
+
+sudo npm i express  -> Isntalar recursos do express
+
+Nodemon -> atualizar automatico o codigo quando alterado
+
+npm i nodemon
+
+intalar modulo mysql2
+
+npm i mysql2
+
+
+Tudo isntalado vai ficar disponivel pra ver no packed.json
+
+express handlebars --> estrutura sql com estrutura html contento o formualro e a tabela
+
+npm i express-handlebars 
+
+https://www.npmjs.com/package/express-handlebars
+
+
+BOOTstrap --> framework js, css, html 
+
+npm i bootstrap@5.3.8  
+
+site https://getbootstrap.com/
