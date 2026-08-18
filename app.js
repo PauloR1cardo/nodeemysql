@@ -77,6 +77,10 @@ const rota_Admin = require('./routes/router_admin.js')
 const rota_deletusers = require('./routes/router_paineladmin.js');
 const { userInfo } = require("os");
 
+
+// Adicionar usuarios pelo painel admin
+const rota_adduser = require('./routes/router_adduser.js')
+
 //config apdrao, tem no site tbm do express-handlebars
 
 // Configuração do express-handlebars
@@ -164,20 +168,7 @@ app.use('/admin', rota_Admin)
 //deletar user pelo paine admin
 app.use('/', rota_deletusers)
 //adicionar users pelo painela admin
-app.post('/add/user', function(req, res){
-    let nome = req.body.nome1
-    let senha = req.body.senha1 
-    let sql = `INSERT INTO admin (nome, senha) VALUES (?, ?)`
-    conexao.query(sql,[nome, senha], function(err, resposta){
-        if (err) throw err;
-        else{
-            console.log(`Novo user ${nome} adicionado`)
-            res.redirect('/admin')
-        }
-
-    })
-    console.log(nome, senha)
-})
+app.use('/add/user', rota_adduser)
 
 
     //Rota principal contendo situacao
