@@ -1,7 +1,6 @@
-<<<<<<< HEAD
-# nodecommysql
+
 Projeto de Node.js com Mysql, usando um pouco de express, bootstrap, handlebars
-=======
+
 Esse é um site de cadastro de produtos 
 
 Features: Adiciona, Remover, Excluir os/o produtos
@@ -16,4 +15,3 @@ Rota de login: /login
 
 
 fragmentando estrutura com controller, router, mysql
->>>>>>> f8694f3 (Primeiro commit)
