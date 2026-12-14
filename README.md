@@ -1,4 +1,4 @@
-Instalar dependencias:
+```text Instalar dependencias:
 npm install express
 npm install mysql2
 npm install cookie-parser
@@ -66,3 +66,4 @@ Estrutura
 ├──package.json
 ├──README.md
 # nodeemysql
+```
