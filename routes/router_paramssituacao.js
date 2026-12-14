@@ -2,7 +2,7 @@ const express = require('express')
 const router = express.Router()
 const conexao = require('../database/mysql')
 
-router.get("/:situacao", function(req, res) {
+router.get("/status/:situacao", function(req, res) {
 
     let sql = "SELECT * FROM produtos;";
 

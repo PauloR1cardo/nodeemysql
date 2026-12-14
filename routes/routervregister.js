@@ -3,7 +3,7 @@ const router = express.Router()
 const conexao = require('../database/mysql')
 const registrar = require('../controller/register')
 
-router.post('/', function(req, res) {
+router.post('/vregister', function(req, res) {
   
     const nome = req.body.nome;
 

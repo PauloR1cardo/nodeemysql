@@ -3,7 +3,7 @@ const router = express.Router()
 const conexao = require('../database/mysql')
 const fs = require('fs')
 
-router.get("/:codigo/:image", function(req, res) {
+router.get("/remover/:codigo/:image", function(req, res) {
     try {
         let codigo = req.params.codigo
         //Comando sql armazena na variavel sql

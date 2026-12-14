@@ -3,7 +3,7 @@ const router = express.Router()
 const conexao = require('../database/mysql')
 const fs = require('fs')
 
-router.post("/", function(req, res) {
+router.post("/editar", function(req, res) {
 
     //obter os dados
     let nome = req.body.nome;

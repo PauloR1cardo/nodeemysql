@@ -12,7 +12,7 @@ if(value){
         else{
             console.log(resposta)
             return res.json(resposta)
-            
+            console.log("Pesquisa realizada com sucesso")
             
         }
     })
@@ -22,4 +22,3 @@ if(value){
 
 module.exports = search
 
-//n consegui

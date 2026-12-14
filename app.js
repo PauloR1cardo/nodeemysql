@@ -1,13 +1,22 @@
 //Importar express
 const express = require("express");
 
+const jwt = require("jsonwebtoken")
+const cookieParser = require('cookie-parser');
+
 //App
 
 //  chamar express() com app.
 const app = express();
+//usar o .env pra pegar porta e segredo jwt e etc
+require('dotenv-safe').config();
+
+
 
 //Importar modulo express-handlebars tem no site cado de duvida
-const { engine } = require("express-handlebars");
+const {
+    engine
+} = require("express-handlebars");
 
 //importa o express do fileupload
 const fileupload = require("express-fileupload");
@@ -29,14 +38,16 @@ const conexao = require('./database/mysql')
 const registrar = require('./controller/register')
 
 //chamar funcao de validacao de login
-const validar = require('./controller/logincontroller');
-const { text} = require("stream/consumers");
+
+const {
+    text
+} = require("stream/consumers");
 
 //rota pesquisar
 const search = require('./controller/search')
 
 //funcao da rota principal
-const rota_principal = require('./routes/routerprincipal.js') 
+const rota_principal = require('./routes/routerprincipal.js')
 
 //funcao da rota regiter (mostra o form de registrar)
 const rota_register = require('./routes/routerregister.js')
@@ -51,10 +62,7 @@ const rota_cadastro = require('./routes/routercadastrar.js')
 const rota_login = require('./routes/routerlogin.js')
 
 //rota vadmin
-const rota_admin = require('./routes/routervadmin.js')
 
-//rota remover produtos
-const rota_rprodutos = require('./routes/router_rprodutos.js')
 
 //rota da pesquisa
 const rota_vsearch = require('./routes/routervsearch.js')
@@ -75,35 +83,42 @@ const rota_Admin = require('./routes/router_admin.js')
 
 //Rota excluir user pelo painel admin
 const rota_deletusers = require('./routes/router_paineladmin.js');
-const { userInfo } = require("os");
+const {
+    userInfo
+} = require("os");
 
 
 // Adicionar usuarios pelo painel admin
 const rota_adduser = require('./routes/router_adduser.js')
+
+const rota_auth_admin = require('./routes/auth_admin.js')
+
 
 //config apdrao, tem no site tbm do express-handlebars
 
 // Configuração do express-handlebars
 app.engine('handlebars', engine({
     helpers: {
-       
+
         // Função auxiliar para verificar igualdade
         //cria a funcao codicionalIgualdade
         condicionalIgualdade: function(parametro1, parametro2, options) {
-    
+
             return parametro1 === parametro2 ? options.fn(this) : options.inverse(this);
-    
+
         }
-    
+
+
     }
 
 }));
-
+//usar cookiepaser
+app.use(cookieParser());
 app.set('view engine', 'handlebars');
 app.set('views', './views');
 
 // usar o json e manipualr dados via rota
-app.use(express.json());
+app.use(express.json()); //importante pro jwt tbm
 app.use(
     express.urlencoded({
         extended: false,
@@ -127,54 +142,58 @@ app.use("/imagens", express.static("./imagens"));
 
 
 
-// Teste de conexao
-conexao.connect(function(erro) {
-    if (erro) throw erro;
-    console.log("conexao efetuada e pronta");
-});
 
 //Rota principal
 app.use('/', rota_principal)
 
 
 //Rota do form de registro
-app.use('/register', rota_register)
+app.use('/', rota_register)
 
 //Rota verificacao ou e autenticacao de registro
-app.use('/vregister', rota_vregister)
+app.use('/', rota_vregister)
 // rota de cadastrar produto
-app.use("/cadastrar", rota_cadastro)
-   
+app.use("/", rota_cadastro)
+
 
 //Rota de login
-app.use("/login", rota_login)
+app.use("/", rota_login)
 
+//rota auth admin
+app.use("/", rota_auth_admin)
 
-//validacao admin
-app.use('/admin', rota_admin)
 
 //rota de remocao do produto
-app.use("/remover", rota_rmensagem )
+app.use("/", rota_rmensagem)
 //mensagem alterar
-app.use("/formularioAltera", rota_Amensagem)
+app.use("/", rota_Amensagem)
 //editar
-app.use("/editar", rota_editar)
+app.use("/", rota_editar)
 
-
+//teste
+const rota_msglogin = require('./routes/router_loginmsg.js')
+app.use('/', rota_msglogin)
 //pesquisa
-app.use('/vsearch', rota_vsearch)
+app.use('/', rota_vsearch)
 
-app.use('/admin', rota_Admin)
+app.use('/', rota_Admin)
 //deletar user pelo paine admin
 app.use('/', rota_deletusers)
 //adicionar users pelo painela admin
-app.use('/add/user', rota_adduser)
+app.use('/', rota_adduser)
 
 
-    //Rota principal contendo situacao
-app.use("/status", rota_psituacao)
+//Rota principal contendo situacao
+app.use("/", rota_psituacao)
+
+
+// Teste de conexao
+conexao.connect(function(erro) {
+    if (erro) throw erro;
+    console.log("conexao efetuada e pronta");
+});
 
 //servidor
-app.listen(8080, function() {
-    console.log("localhost:8080");
+app.listen(process.env.PORT, function() {
+    console.log(`localhost:${process.env.PORT}`);
 });

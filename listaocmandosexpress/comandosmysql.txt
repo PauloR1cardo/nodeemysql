@@ -1,7 +1,0 @@
-Show tables;
-show databases;
-Describe produtos;
-describe (nome da tabela)
-
-ALTER TABLE `produtos` 
-	CHANGE `codigo` `codigo` int(11) NOT NULL AUTO_INCREMENT ;

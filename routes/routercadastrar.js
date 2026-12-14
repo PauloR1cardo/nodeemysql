@@ -5,7 +5,7 @@ const fs = require("fs");
 const fileupload = require("express-fileupload");
 
 
-router.post("/", function(req, res) {
+router.post("/cadastrar", function(req, res) {
     try {
         /*console.log(req.body)
         console.log(req.files.imagem.name) */

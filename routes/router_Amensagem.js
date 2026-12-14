@@ -4,7 +4,7 @@ const conexao = require('../database/mysql')
 
 
 // /:codigo pra ler o params
-router.get("/:codigo", function(req, res) {
+router.get("/formularioAltera/:codigo", function(req, res) {
     let codigo = req.params.codigo
     let sql = `SELECT * FROM produtos WHERE codigo = ?`;
 

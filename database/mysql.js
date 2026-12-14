@@ -1,6 +1,6 @@
 
 const mysql = require("mysql2");
-
+ //colocar as informacoes do bancoi de dados no .env e depois exporta pra aqui
 const conexao = mysql.createConnection({
     host: "localhost",
     user: "root",
@@ -14,5 +14,5 @@ conexao.connect((err) => {
     else console.log("Banco de dados conectado com sucesso!");
 });
 
-// Exporta a conexão pronta
+// Exportar conexão 
 module.exports = conexao;
